@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi Statistik Kalimantan Barat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      color: #0e3632;
+      background: linear-gradient(to bottom right, rgba(233, 231, 255, 0.7), rgba(204, 195, 242, 0.7)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* ===== HALAMAN WELCOME ===== */
+    #welcome-page {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+      position: relative;
+    }
+
+    #welcome-page::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    #welcome-page h1, #welcome-page p, #enter-btn {
+      position: relative;
+      z-index: 2;
+    }
+
+    #welcome-page h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+
+    #welcome-page p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    #enter-btn {
+      background: #ffd700;
+      color: #2b3384;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #enter-btn:hover {
+      background: #f7c600;
+    }
+
+
+    /* ===== DASHBOARD ===== */
+    #dashboard, #grafik-detail {
+      display: none;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0e3632;
+      color: white;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    .search-box input {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: none;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      margin: 30px;
+      border-radius: 20px;
+    }
+
+.pengantar {
+  text-align: center;    /* biar teks di tengah */
+  margin: 20px auto;     /* kasih jarak atas bawah */
+  max-width: 900px;      /* biar baris teks nggak terlalu panjang */
+  font-size: 18px;       /* ukuran enak dibaca */
+  line-height: 1.6;      /* jarak antarbaris */
+  color: #ffffff;           /* warna abu gelap biar lembut */
+}
+
+
+
+    section h2 {
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  .destinasi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+.destinasi-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: white;
+}
+
+.destinasi-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 3px solid rgba(255,255,255,0.3);
+}
+
+.destinasi-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.destinasi-info {
+  padding: 18px;
+  text-align: justify;
+}
+
+.destinasi-info h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: white;
+  text-align: center;
+}
+
+/* 🎨 Warna-warna per kartu */
+.ungu { background: linear-gradient(145deg, #4A70A9, #8FABD4); }
+.kuning { background: linear-gradient(145deg, #658C58, #BBC863); color: #2b3384; }
+.biru { background: linear-gradient(145deg, #777C6D, #B7B89F); }
+.pink { background: linear-gradient(145deg, #B45253, #f3759b); }
+
+
+/* Gaya umum untuk setiap section */
+section {
+  color: #fff;
+  text-align: justify; /* Paragraf rata kanan kiri */
+  padding: 60px 80px;
+  border-radius: 20px;
+  margin: 50px auto;
+  max-width: 1000px;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+
+/* Overlay gelap agar teks terbaca di atas gambar */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+section h2, section p {
+  position: relative;
+  z-index: 1;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Background berbeda untuk setiap menu */
+#Profil {
+  background-image: url('PROFIL PAD.jpg'); /* Ganti dengan gambar kamu */
+  background-size: cover;
+  background-position: center;
+}
+
+#Dashboard {
+  background-image: url('MENU 2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+#Akomodasi {
+  background-image: url('Pantai Temajuk.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+#Destinasi {
+  background-image: url('kota.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+#destinasi .pengantar {
+  text-align: center;
+  margin: 25px auto;
+  max-width: 900px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+
+/* Styling navbar biar rapi */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0e3632;
+  color: white;
+  padding: 15px 40px;
+  border-radius: 10px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav ul li a:hover {
+  color: #f4b400;
+}
+
+.search-box input {
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: none;
+}
+/* === PERBAIKAN AGAR BUTTON DASHBOARD BISA DIKLIK === */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+#Dashboard button,
+#Dashboard iframe,
+#Dashboard p,
+#Dashboard h2 {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== Khusus: buat Peta lebih cerah ===== */
+
+/* 1) Hapus overlay gelap pada section #Peta (agar peta tampil cerah) */
+#Peta::before {
+  background: rgba(0,0,0,0);   /* nolkan overlay untuk section Peta */
+}
+
+/* 2) Pastikan konten (judul, paragraf, iframe) berada di atas pseudo-element */
+#Peta, 
+#Peta h2, 
+#Peta p, 
+#Peta iframe {
+  position: relative;
+  z-index: 2;
+}
+
+/* 3) Kalau mau sedikit reduksi overlay (jika perlu sedikit kontras), gunakan nilai lebih kecil:
+#Peta::before { background: rgba(0,0,0,0.12); }
+*/
+
+/* 4) Styling visual peta agar menyatu (opsional) */
+#Peta iframe {
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  background: transparent;
+}
+
+#Peta {
+  background: linear-gradient(145deg, #96A78D, #D9E9CF);
+}
+
+/* === MENU AKOMODASI === */
+.akomodasi-list {
+  display: flex;
+  flex-direction: column; /* Menurun ke bawah */
+  gap: 25px;
+  padding: 20px;
+  align-items: center;
+}
+
+.akomodasi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 900px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: justify;
+  color: white;
+}
+
+.akomodasi-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-bottom: 4px solid rgba(255,255,255,0.3);
+}
+
+.akomodasi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.akomodasi-info {
+  padding: 20px 25px;
+}
+
+.akomodasi-info h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+/* Warna latar belakang variasi */
+.hijau { background: linear-gradient(145deg, #3D6E5A, #74A27C); }
+.coklat { background: linear-gradient(145deg, #755B44, #B49374); }
+.biru-muda { background: linear-gradient(145deg, #4A6FA5, #88A9D4); }
+.emas { background: linear-gradient(145deg, #C5A24D, #E6CE7A); color: #2b3384; }
+.ungu { background: linear-gradient(145deg, #4A70A9, #8FABD4); }
+.kuning { background: linear-gradient(145deg, #658C58, #BBC863); color: #2b3384; }
+.biru { background: linear-gradient(145deg, #777C6D, #B7B89F); }
+.pink { background: linear-gradient(145deg, #B45253, #f3759b); }
+
+.judul {
+  color: black;          /* biar tulisannya hitam */
+  font-weight: bold;     /* biar tebal */
+  text-align: center;    /* biar tetap di tengah */
+  margin-top: 20px;      /* jarak atas sedikit */
+}
+
+.judul-restoran {
+  margin-top: 100px; /* jarak dari bagian hotel ke judul restoran */
+}
+
+  </style>
+</head>
+<body>
+
+
+  <!-- HALAMAN WELCOME -->
+  <div id="welcome-page">
+    <h1>Selamat Datang di Kalimantan Barat</h1>
+    <p>Eksplorasi data dan destinasi wisata</p>
+    <button id="enter-btn">Masuk ke Dashboard</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <nav>
+      <div class="logo">Kalimantan Barat</div>
+      <ul>
+        <li><a href="#Profil">Profil</a></li>
+         <li><a href="#Dashboard">Dashboard</a></li>
+         <li><a href="#Peta">Peta</a></li>
+        <li><a href="#Akomodasi">Akomodasi</a></li>
+        <li><a href="#Destinasi">Destinasi Wisata</a></li>
+      </ul>
+      <div class="search-box">
+        <input type="text" placeholder="Cari... 🔍">
+      </div>
+    </nav>
+
+    <section id="Profil">
+      <h2>Profil Wilayah</h2>
+      <p>Kalimantan Barat merupakan salah satu provinsi di Pulau Kalimantan dengan ibu kota Pontianak. Provinsi ini memiliki luas wilayah sekitar 147.307 km² dan terkenal dengan keanekaragaman hayati serta hutan tropis yang luas. Secara geografis, Kalimantan Barat berbatasan langsung dengan Malaysia bagian Sarawak, menjadikannya wilayah strategis dalam perdagangan lintas batas. Perekonomian daerah ini didominasi oleh sektor pertanian, perkebunan, dan pertambangan, terutama kelapa sawit, karet, dan bauksit. Di bidang pariwisata, Kalimantan Barat menawarkan berbagai destinasi menarik seperti Tugu Khatulistiwa, Danau Sentarum, dan Bukit Kelam yang menjadi daya tarik wisata alam dan budaya unggulan di wilayah tersebut.</p>
+    </section>
+
+<!-- ===== MENU DASHBOARD (dengan Google Looker) ===== -->
+<section id="Dashboard">
+  <h2>Dashboard</h2>
+  <p class="pengantar">
+    Data-driven insight untuk memahami kunjungan wisata internasional dan kesiapan fasilitas pariwisata di Kalimantan Barat.
+  </p>
+
+  <!-- Tombol -->
+  <button id="buka-dashboard-btn"
+    style="background:#2b3384; color:white; padding:12px 25px; border:none; border-radius:25px;
+           cursor:pointer; font-size:1rem; font-weight:bold; transition:0.3s; display:block; margin:20px auto;">
+    📊 Buka Dashboard Interaktif
+  </button>
+
+  <!-- Container Dashboard -->
+  <div id="dashboard-container"
+    style="margin-top:30px; display:none; text-align:center;">
+    <iframe
+      src="https://lookerstudio.google.com/embed/reporting/f9e9066a-d455-4db1-aafa-2d16c8c86b26/page/1ZpeF"
+      frameborder="0"
+      style="width:100%; height:800px; border-radius:20px; border:none; box-shadow:0 3px 10px rgba(0,0,0,0.3);">
+    </iframe>
+  </div>
+</section>
+
+<section id="Peta">
+  <h2>Peta Kalimantan Barat</h2>
+  <p style="text-align:center; margin-bottom:20px;">
+    Berikut adalah wilayah Provinsi Kalimantan Barat pada peta interaktif Google Maps.
+  </p>
+
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3191638.674673699!2d108.33718432724144!3d-0.1325173346618479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e05d919a210d7d5%3A0x3039d80b220d7f0!2sKalimantan%20Barat!5e0!3m2!1sid!2sid!4v1709919234210!5m2!1sid!2sid" 
+    width="100%" height="600" 
+    style="border:none; border-radius:20px; box-shadow:0 3px 15px rgba(0,0,0,0.2);" 
+    allowfullscreen="" 
+    loading="lazy">
+  </iframe>
+</section>
+
+
+<section id="Akomodasi">
+  <h2>Akomodasi</h2>
+  <p style="text-align:center; margin-bottom:30px;">
+    Rekomendasi hotel dan restoran terbaik di Kalimantan Barat yang menghadirkan kenyamanan, cita rasa, dan pengalaman tak terlupakan bagi wisatawan.
+  </p>
+
+  <!-- ====== BAGIAN HOTEL ====== -->
+   <h3 style="
+  color: white; 
+  font-weight: bold; 
+  text-align: center; 
+  font-size: 32px; 
+  text-shadow: 
+    1px 1px 0 #999, 
+    2px 2px 0 #777, 
+    3px 3px 0 #555, 
+    4px 4px 8px rgba(0,0,0,0.6);
+">
+  🏨 HOTEL
+</h3>
+
+  <div class="akomodasi-list">
+    <!-- Kartu 1 -->
+    <div class="akomodasi-card hijau">
+      <img src="swiss-belinn-singkawang.jpg" alt="Hotel Swiss Belinn Singkawang">
+      <div class="akomodasi-info">
+        <h3>Hotel Swiss Belinn Singkawang</h3>
+        <p>Hotel bintang 4 modern di pusat Kota Singkawang dengan fasilitas lengkap seperti kolam renang, restoran, dan sarapan gratis. Menawarkan kenyamanan maksimal, pelayanan ramah, serta lokasi strategis dekat pantai dan pusat wisata kota. Pilihan ideal untuk liburan maupun perjalanan bisnis di Kalimantan Barat.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 2 -->
+    <div class="akomodasi-card coklat">
+      <img src="golden tulip pontianak.jpeg" alt="Golden Tulip Pontianak">
+      <div class="akomodasi-info">
+        <h3>Golden Tulip Pontianak</h3>
+        <p>Hotel bintang 4 mewah di pusat Kota Pontianak yang menawarkan kenyamanan modern dan pelayanan kelas atas. Dilengkapi kolam renang, restoran elegan, dan sarapan gratis. Berlokasi strategis dekat pusat bisnis dan destinasi wisata, menjadikannya pilihan sempurna untuk wisatawan dan pelancong bisnis di Kalimantan Barat.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 3 -->
+    <div class="akomodasi-card biru-muda">
+      <img src="mercure-pontianak.jpg" alt="Mercure Pontianak City Center">
+      <div class="akomodasi-info">
+        <h3>Mercure Pontianak City Center</h3>
+        <p>Hotel bintang 4 bergaya modern di pusat Kota Pontianak yang menawarkan kenyamanan, fasilitas lengkap, dan pelayanan profesional. Dilengkapi kolam renang, restoran, serta layanan all-in, hotel ini berlokasi strategis dekat dengan Ayani Megamall, Tugu Khatulistiwa, dan Museum Provinsi Kalimantan Barat. Pilihan ideal bagi wisatawan maupun pelaku bisnis yang ingin menikmati pengalaman menginap berkualitas di Kalimantan Barat.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 4 -->
+    <div class="akomodasi-card emas">
+      <img src="villa.jpg" alt="Horison Ultima Singkawng">
+      <div class="akomodasi-info">
+        <h3>Horison Ultima Singkawang</h3>
+        <p>Vila mewah dengan suasana tenang dan pemandangan indah di tepi kolam renang, cocok untuk liburan bersama keluarga maupun pasangan. Menawarkan fasilitas lengkap seperti sarapan gratis, restoran, dan layanan ramah. Berlokasi strategis dekat dengan Pantai Pasir Panjang, Taman Wisata Rindu Alam, dan pusat Kota Singkawang, menjadikannya pilihan terbaik untuk menikmati keindahan Kalimantan Barat.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== BAGIAN RESTORAN ====== -->
+   <h3 style="
+  color: white; 
+  font-weight: bold; 
+  text-align: center; 
+  font-size: 32px; 
+  text-shadow: 
+    1px 1px 0 #999, 
+    2px 2px 0 #777, 
+    3px 3px 0 #555, 
+    4px 4px 8px rgba(0,0,0,0.6);
+">
+  🍽️ RESTORAN
+</h3>
+
+  <div class="akomodasi-list">
+    <!-- Kartu 1 -->
+    <div class="akomodasi-card ungu">
+      <img src="RESTORAN GADJAH MADA.jpeg" alt="Restoran Gajah Mada">
+      <div class="akomodasi-info">
+        <h3>Restoran Gajah Mada</h3>
+        <p>Restoran Gajah Mada Pontianak menyajikan beragam hidangan yang menggugah selera. Menu andalan mereka, yang menjadi bintang utama, disajikan dengan bahan-bahan pilihan terbaik dan diracik dengan resep rahasia turun-temurun. Pengunjung akan dimanjakan dengan kelezatan yang tak tertandingi, mulai dari hidangan pembuka yang ringan hingga hidangan utama yang kaya rasa, semuanya disajikan dengan sentuhan seni kuliner yang memukau. Lebih dari sekadar makanan, ini adalah perayaan rasa yang akan memanjakan lidah dan memori.Restoran legendaris yang menyajikan hidangan khas Pontianak seperti choi pan dan bubur pedas dengan cita rasa autentik dan suasana klasik yang nyaman.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 2 -->
+    <div class="akomodasi-card pink">
+      <img src="ABANG KEPITING.jpg" alt="Abang Kepiting Restaurant">
+      <div class="akomodasi-info">
+        <h3>Abang Kepiting Restaurant</h3>
+        <p>Abang Kepiting Restaurant merupakan destinasi kuliner unggulan yang menyajikan aneka hidangan laut segar dengan cita rasa khas nusantara, menjadikannya pilihan ideal bagi wisatawan pencinta seafood. Dikenal dengan menu andalan kepiting saus padang yang kaya bumbu dan aroma menggugah selera, restoran ini menghadirkan pengalaman bersantap yang memadukan kelezatan kuliner tradisional dan suasana nyaman khas rumah makan pesisir. Dengan pelayanan ramah, tempat yang bersih, serta lokasi strategis di jalur wisata, Abang Kepiting Restaurant menjadi tempat yang tepat untuk menikmati kehangatan bersama keluarga atau teman sambil mencicipi kelezatan hasil laut terbaik daerah.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 3 -->
+    <div class="akomodasi-card biru">
+      <img src="cinaa.jpg" alt="Chinese Dynasty Restaurant">
+      <div class="akomodasi-info">
+        <h3>Chinese Dynasty Restaurant</h3>
+        <p>Chinese Dynasty Restaurant menghadirkan pengalaman kuliner oriental yang autentik melalui sajian khas Tiongkok yang menggugah selera, mulai dari dim sum lembut, bebek panggang renyah, hingga aneka seafood dengan bumbu khas oriental. Suasana restoran yang elegan berpadu dengan dekorasi bergaya klasik Cina menciptakan nuansa makan yang hangat dan berkelas, cocok untuk santap keluarga, acara bisnis, maupun jamuan istimewa. Dengan cita rasa orisinal, bahan berkualitas, serta pelayanan profesional, Chinese Dynasty Restaurant menjadi destinasi kuliner terbaik bagi wisatawan yang ingin menikmati kelezatan dan kemewahan masakan Tiongkok di tengah suasana yang nyaman dan berkesan.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 4 -->
+    <div class="akomodasi-card kuning">
+      <img src="dgrill.jpeg" alt="D’Grill Cafe & Resto Pontianak">
+      <div class="akomodasi-info">
+        <h3>D’Grill Cafe & Resto Pontianak</h3>
+        <p>D’Grill Cafe & Resto Pontianak merupakan tempat makan modern yang memadukan cita rasa lokal dan internasional dalam suasana santai nan elegan. Restoran ini dikenal dengan beragam menu grill, steak, serta hidangan khas nusantara yang disajikan dengan tampilan menarik dan cita rasa istimewa. Suasana interior yang hangat, pelayanan ramah, dan lokasi yang strategis menjadikan D’Grill Cafe & Resto pilihan favorit untuk bersantap bersama keluarga, teman, maupun rekan kerja. Dengan konsep casual dining yang nyaman, tempat ini menghadirkan pengalaman kuliner yang tidak hanya lezat, tetapi juga berkesan bagi para wisatawan yang berkunjung ke Pontianak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MENU DESTINASI WISATA ========== -->
+<section id="Destinasi">
+  <h2>Destinasi Wisata</h2>
+  <p class="pengantar">
+  <p>Informasi destinasi wisata unggulan Kalimantan Barat yang menampilkan daya tarik, lokasi, dan pengalaman terbaik bagi wisatawan.</p>
+
+  <div class="destinasi-grid">
+    
+    <!-- Kartu 1 -->
+    <div class="destinasi-card ungu">
+      <img src="Pantai Temajuk.jpg" alt="Pantai Temajuk">
+      <div class="destinasi-info">
+        <h3>Pantai Temajuk</h3>
+        <p>Pantai Temajuk adalah surga tersembunyi di ujung Kalimantan Barat yang menawarkan keindahan alam asri, hamparan pasir putih lembut, dan panorama matahari terbenam yang memukau. Terletak di Desa Temajuk, Kecamatan Paloh, Kabupaten Sambas, pantai ini memiliki keunikan karena berbatasan langsung dengan Malaysia, menjadikannya destinasi yang unik dan diminati. Wisatawan dapat bersantai menikmati pemandangan, melakukan aktivitas air seperti snorkeling, serta menjelajahi keindahan alamnya yang masih alami. </p>
+      </div>
+    </div>
+
+    <!-- Kartu 2 -->
+    <div class="destinasi-card kuning">
+      <img src="danau-sentarum.webp" alt="Danau Sentarum">
+      <div class="destinasi-info">
+        <h3>Danau Sentarum</h3>
+        <p>Danau Sentarum adalah taman nasional lahan basah terbesar di Indonesia yang terletak di Kapuas Hulu, Kalimantan Barat, menawarkan keindahan dan keunikan alam yang dramatis. Kawasan ini memiliki danau musiman yang tergenang air selama sekitar sepuluh bulan, lalu surut pada musim kemarau membentuk panorama kolam-kolam kecil yang dipenuhi ikan.</p>
+      </div>
+    </div>
+
+    <!-- Kartu 3 -->
+    <div class="destinasi-card biru">
+      <img src="teluk atong bahari.jpeg" alt="Teluk Atong Bahari">
+      <div class="destinasi-info">
+        <h3>Teluk Atong Bahari</h3>
+        <p>Teluk Atong Bahari, terletak di Desa Temajuk, Kalimantan Barat, adalah destinasi wisata bahari yang memukau dengan keindahan alamnya yang masih asri dan suasana tenang. Daya tarik utama tempat ini adalah hamparan pasir putih, air laut jernih yang ideal untuk berenang dan snorkeling, serta pemandangan matahari terbenam yang dramatis. Lokasi yang relatif tersembunyi ini juga menawarkan pengalaman unik, seperti aktivitas snorkeling di sekitar pantai saat air pasang dan eksplorasi batu karang saat surut.</p>
+      </div>
+    </div>
+
+
+    <!-- Kartu 4 -->
+    <div class="destinasi-card pink">
+      <img src="pulau randayan.jpeg" alt="Pulau Randayan">
+      <div class="destinasi-info">
+        <h3>Pulau Randayan</h3>
+        <p>Pulau Randayan adalah destinasi wisata bahari di Kalimantan Barat dengan pantai pasir putih bersih, air laut jernih, dan keindahan alam bawah laut yang memukau, menjadikannya surga untuk snorkeling dan diving. Pengunjung dapat menikmati ketenangan dengan berjalan-jalan, menikmati matahari terbit/terbenam, hingga beruntung menyaksikan penyu bertelur di pulau kecil yang tenang dan eksotis ini. </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+  const enterBtn = document.getElementById("enter-btn");
+  const welcomePage = document.getElementById("welcome-page");
+  const dashboard = document.getElementById("dashboard");
+
+  // Tombol Masuk ke Dashboard (halaman awal)
+  enterBtn.addEventListener("click", () => {
+    welcomePage.style.display = "none";
+    dashboard.style.display = "block";
+  });
+
+  // Tombol buka/tutup dashboard Looker
+  const bukaDashboardBtn = document.getElementById("buka-dashboard-btn");
+  const dashboardContainer = document.getElementById("dashboard-container");
+
+  bukaDashboardBtn.addEventListener("click", () => {
+    if (dashboardContainer.style.display === "none" || dashboardContainer.style.display === "") {
+      dashboardContainer.style.display = "block";
+      bukaDashboardBtn.textContent = "❌ Tutup Dashboard Interaktif";
+      bukaDashboardBtn.style.background = "#ffd700";
+      bukaDashboardBtn.style.color = "#2b3384";
+    } else {
+      dashboardContainer.style.display = "none";
+      bukaDashboardBtn.textContent = "📊 Buka Dashboard Interaktif";
+      bukaDashboardBtn.style.background = "#2b3384";
+      bukaDashboardBtn.style.color = "white";
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
+
